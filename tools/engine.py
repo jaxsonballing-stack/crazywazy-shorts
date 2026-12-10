@@ -43,7 +43,7 @@ def frame(sc,t,D,title):
     sf=C.ImageSurface(C.FORMAT_RGB24,W,H);c=C.Context(sf);c.set_source_rgb(*BG);c.paint()
     c.save();sc['draw'](c,t,D);c.restore()
     if not sc.get('nohead'):
-        text(c,'HOW IT WORKS',W/2,235,40,YEL);text(c,title,W/2,325,82)
+        text(c,'HOW IT WORKS',W/2,235,40,YEL);c.select_font_face('Poppins',0,1);c.set_font_size(82);text(c,title,W/2,325,82*min(1,860/c.text_extents(title)[4]))
     ch=chunks(sc['say']);L=[len(x)+2+(5 if x[-1] in '.,?!' else 0) for x in ch];u=t/sc['voice']*sum(L);a=0
     for x,l in zip(ch,L):
         if a<=u<a+l:
